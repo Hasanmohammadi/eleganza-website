@@ -1,10 +1,15 @@
 ---
-// کرسر سفارشی طلایی — سراسری، روی کل سایت (Coming Soon + Home Preview)
+// کرسر سفارشی الگانزا — «نگین و قاب»:
+// یه نگین طلایی کوچیک (لوزی) دقیقاً زیر موس، و یه قاب چهارگوشه‌ی ظریف که با کمی تأخیر دنبالش میاد.
+// حالت عادی: قاب ۴۵ درجه چرخیده (شکل الماس). روی لینک/دکمه: قاب صاف می‌شه، باز می‌شه و هدف رو «قاب می‌گیره».
+// روی فیلدهای فرم: کرسر سفارشی کنار می‌ره و کرسر متنی خود سیستم میاد. کلیک: قاب یه لحظه جمع می‌شه.
 ---
 
 <div id="custom-cursor-root" class="pointer-events-none fixed inset-0 z-[9999]" aria-hidden="true">
-  <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
+  <div class="cur-frame">
+    <span class="cur-corner tl"></span><span class="cur-corner tr"></span><span class="cur-corner bl"></span><span class="cur-corner br"></span>
+  </div>
+  <div class="cur-gem"></div>
 </div>
 
 <style>
@@ -16,41 +21,65 @@
       display: block;
     }
   }
-  .cursor-dot {
+  .cur-gem,
+  .cur-frame {
     position: fixed;
     top: 0;
     left: 0;
-    width: 6px;
-    height: 6px;
-    background: #d4af37;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
     will-change: transform;
+    transition: opacity 0.25s ease;
   }
-  .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 34px;
-    height: 34px;
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    will-change: transform, width, height;
-    transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  /* نگین: لوزی طلایی با یه برق کوچیک */
+  .cur-gem {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: linear-gradient(135deg, #fff6d6 0%, #e6c878 45%, #b8912a 100%);
+    box-shadow: 0 0 10px rgba(243, 230, 179, 0.55);
+    transform: rotate(45deg);
   }
-  .cursor-ring.is-active {
-    width: 60px;
-    height: 60px;
-    background: rgba(212, 175, 55, 0.08);
-    border-color: rgba(212, 175, 55, 0.9);
+  /* قاب: ۴ گوشه‌ی جدا */
+  .cur-frame {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
   }
-  /* فقط وقتی جاوااسکریپت با موفقیت فعالش کرد، کرسر نیتیو رو مخفی می‌کنیم —
-     اگه به هر دلیلی JS اجرا نشه، کرسر عادی همچنان در دسترسه. */
+  .cur-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: rgba(230, 200, 120, 0.75);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.3s ease, width 0.3s ease, height 0.3s ease;
+  }
+  .cur-corner.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  .cur-corner.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+  .cur-corner.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+  .cur-corner.br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+  #custom-cursor-root.is-active .cur-corner {
+    width: 11px;
+    height: 11px;
+    border-color: #f3e6b3;
+  }
+  #custom-cursor-root.is-text .cur-gem,
+  #custom-cursor-root.is-text .cur-frame,
+  #custom-cursor-root.is-hidden .cur-gem,
+  #custom-cursor-root.is-hidden .cur-frame {
+    opacity: 0;
+  }
+
+  /* فقط وقتی جاوااسکریپت فعالش کرد، کرسر سیستم مخفی می‌شه (فیلدهای فرم کرسر متنی خودشون رو دارن) */
   body.has-custom-cursor,
   body.has-custom-cursor a,
-  body.has-custom-cursor button {
+  body.has-custom-cursor button,
+  body.has-custom-cursor select,
+  body.has-custom-cursor label {
     cursor: none;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: text;
   }
 </style>
 
@@ -61,39 +90,63 @@
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const dot = document.querySelector('.cursor-dot') as HTMLElement | null;
-    const ring = document.querySelector('.cursor-ring') as HTMLElement | null;
-    if (!dot || !ring) return;
-    if (dot.dataset.inited) return;
-    dot.dataset.inited = '1';
+    const root = document.getElementById('custom-cursor-root');
+    const gem = root?.querySelector('.cur-gem') as HTMLElement | null;
+    const frame = root?.querySelector('.cur-frame') as HTMLElement | null;
+    if (!root || !gem || !frame) return;
+    if (root.dataset.inited) return;
+    root.dataset.inited = '1';
 
     document.body.classList.add('has-custom-cursor');
 
-    const dotX = gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power2.out' });
-    const dotY = gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power2.out' });
-    const ringX = gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3.out' });
-    const ringY = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3.out' });
+    gsap.set(frame, { rotation: 45 });
+    const gemX = gsap.quickTo(gem, 'x', { duration: 0.06, ease: 'power2.out' });
+    const gemY = gsap.quickTo(gem, 'y', { duration: 0.06, ease: 'power2.out' });
+    const frameX = gsap.quickTo(frame, 'x', { duration: 0.42, ease: 'power3.out' });
+    const frameY = gsap.quickTo(frame, 'y', { duration: 0.42, ease: 'power3.out' });
 
+    let active = false;
     const onMove = (e: MouseEvent) => {
-      dotX(e.clientX);
-      dotY(e.clientY);
-      ringX(e.clientX);
-      ringY(e.clientY);
+      gemX(e.clientX);
+      gemY(e.clientY);
+      frameX(e.clientX);
+      frameY(e.clientY);
+      root.classList.remove('is-hidden');
     };
     window.addEventListener('mousemove', onMove);
 
-    const interactiveSelector = 'a, button, .tilt-card, input, textarea, [role="button"]';
+    const interactiveSelector = 'a, button, select, [role="button"], .ind-card, .proj-card, .story-node';
+    const textSelector = 'input, textarea';
     const onOver = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement)?.closest(interactiveSelector);
-      ring.classList.toggle('is-active', !!target);
+      const el = e.target as HTMLElement | null;
+      const isText = !!el?.closest(textSelector);
+      const isActive = !isText && !!el?.closest(interactiveSelector);
+      root.classList.toggle('is-text', isText);
+      if (isActive !== active) {
+        active = isActive;
+        root.classList.toggle('is-active', active);
+        // روی هدف: قاب صاف و بزرگ و نگین کوچیک؛ بیرون: دوباره الماس
+        gsap.to(frame, { rotation: active ? 0 : 45, width: active ? 46 : 30, height: active ? 46 : 30, marginLeft: active ? -23 : -15, marginTop: active ? -23 : -15, duration: 0.45, ease: 'power3.out' });
+        gsap.to(gem, { scale: active ? 0.55 : 1, duration: 0.3, ease: 'power3.out' });
+      }
     };
     window.addEventListener('mouseover', onOver);
+
+    const onDown = () => gsap.to(frame, { scale: 0.72, duration: 0.15, ease: 'power2.out' });
+    const onUp = () => gsap.to(frame, { scale: 1, duration: 0.45, ease: 'elastic.out(1, 0.5)' });
+    const onLeave = () => root.classList.add('is-hidden');
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('mouseup', onUp);
+    document.addEventListener('mouseleave', onLeave);
 
     document.addEventListener(
       'astro:before-swap',
       () => {
         window.removeEventListener('mousemove', onMove);
         window.removeEventListener('mouseover', onOver);
+        window.removeEventListener('mousedown', onDown);
+        window.removeEventListener('mouseup', onUp);
+        document.removeEventListener('mouseleave', onLeave);
         document.body.classList.remove('has-custom-cursor');
       },
       { once: true }
