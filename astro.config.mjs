@@ -17,7 +17,7 @@ export default defineConfig({
           ar: 'ar',
         },
       },
-      filter: (page) => page !== 'https://eleganzaco.com/',
+      filter: (page) => page !== 'https://eleganzaco.com/' && !/\/home\/$/.test(page),
     }),
   ],
   output: 'static', // خروجی کاملا استاتیک (SSG)

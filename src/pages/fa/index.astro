@@ -1,12 +1,13 @@
 ---
+// صفحه‌ی اصلی سایت (fa) — همون طراحی جدید که قبلاً تو /fa/home/ پیش‌نمایش بود
 import Layout from '../../layouts/Layout.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
-import { translations } from '../../i18n/translations';
+import HomePage from '../../components/home/HomePage.astro';
+import { homeContent } from '../../i18n/home';
 
 const lang = 'fa' as const;
-const t = translations[lang];
+const h = homeContent[lang];
 ---
 
-<Layout title="الگانزا یونایتد بیزینس — به‌زودی" description={t.subtitle} lang={lang}>
-  <ComingSoon lang={lang} t={t} />
+<Layout title="الگانزا یونایتد بیزینس — یک شریک، فرصت‌های بی‌پایان" description={h.statement.subtitle} lang={lang}>
+  <HomePage lang={lang} h={h} />
 </Layout>

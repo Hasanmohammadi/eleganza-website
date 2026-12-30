@@ -118,8 +118,18 @@ export interface HomeContent {
       message: string;
       send: string;
       sent: string;
+      sending: string;
+      error: string;
     };
-    info: { phone: string; phoneNote: string; email: string; emailNote: string; city: string; cityNote: string; follow: string };
+    info: {
+      phones: { name: string; role: string; number: string; photo: string }[];
+      phoneNote: string;
+      email: string;
+      emailNote: string;
+      city: string;
+      cityNote: string;
+      follow: string;
+    };
     strip: { value: string; label: string }[];
     regions: string[];
     copyright: string;
@@ -269,9 +279,11 @@ export const homeContent: Record<Locale, HomeContent> = {
         types: ['Construction, Design & Fit-Out', 'Real Estate & Property', 'Logistics & Freight', 'General Trading & Sourcing', 'Energy & Petrochemicals', 'Business Setup & Investment', 'Other'],
         message: 'Your Message',
         send: 'Send Message',
-        sent: 'Thank you! Your email app has opened with your message ready to send.',
+        sent: "Thank you! Your message has been sent. We'll get back to you soon.",
+        sending: "Sending…",
+        error: "Sending failed. Please try again, or email us at info@eleganzaco.com.",
       },
-      info: { phone: '+968 9200 4000', phoneNote: 'Call or WhatsApp', email: 'info@eleganza.om', emailNote: 'General Inquiries', city: 'Muscat, Oman', cityNote: 'Our Head Office', follow: 'Follow Our Journey' },
+      info: { phones: [{ name: 'Ali', role: 'CEO', number: '+968 9123 1451', photo: '/team/ali.jpg' }, { name: 'Mohammad', role: 'Project Manager', number: '+968 9590 0023', photo: '/team/mohammad.jpg' }], phoneNote: 'Call or WhatsApp', email: 'info@eleganzaco.com', emailNote: 'General Inquiries', city: 'Muscat, Oman', cityNote: 'Our Head Office', follow: 'Follow Our Journey' },
       strip: [
         { value: '6', label: 'Industries' },
         { value: '100+', label: 'Projects' },
@@ -324,7 +336,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       sectionTitle: 'Our Industries',
       sectionSubtitle: 'Six sectors, one unified direction',
       items: [
-        { title: 'Holding', description: 'A resilient structure that unifies strategy, governance and capital across every venture.' },
+        { title: 'Shipping', description: 'Moving cargo across sea, land and air with reliable schedules and full visibility.' },
         { title: 'Construction', description: 'Delivering landmark developments with precision, safety and long-term durability.' },
         { title: 'Real Estate', description: 'Shaping spaces where business and community thrive, from commercial to residential.' },
         { title: 'Investment', description: 'Disciplined capital allocation across ventures with long-term, sustainable returns.' },
@@ -500,9 +512,11 @@ export const homeContent: Record<Locale, HomeContent> = {
         types: ['ساخت‌وساز، طراحی و فیت‌اوت', 'املاک و مستغلات', 'لجستیک و حمل‌ونقل', 'بازرگانی عمومی و تأمین کالا', 'انرژی و پتروشیمی', 'راه‌اندازی کسب‌وکار و سرمایه‌گذاری', 'سایر'],
         message: 'پیام شما',
         send: 'ارسال پیام',
-        sent: 'ممنون! برنامه‌ی ایمیلتون با پیام آماده‌ی ارسال باز شد.',
+        sent: "ممنون! پیامتون ارسال شد و به‌زودی باهاتون تماس می‌گیریم.",
+        sending: "در حال ارسال…",
+        error: "ارسال انجام نشد. دوباره امتحان کنید یا به info@eleganzaco.com ایمیل بزنید.",
       },
-      info: { phone: '+968 9200 4000', phoneNote: 'تماس یا واتس‌اپ', email: 'info@eleganza.om', emailNote: 'سؤالات عمومی', city: 'مسقط، عمان', cityNote: 'دفتر مرکزی', follow: 'ما رو دنبال کنید' },
+      info: { phones: [{ name: 'علی', role: 'مدیرعامل', number: '+968 9123 1451', photo: '/team/ali.jpg' }, { name: 'محمد', role: 'مدیر پروژه', number: '+968 9590 0023', photo: '/team/mohammad.jpg' }], phoneNote: 'تماس یا واتس‌اپ', email: 'info@eleganzaco.com', emailNote: 'سؤالات عمومی', city: 'مسقط، عمان', cityNote: 'دفتر مرکزی', follow: 'ما رو دنبال کنید' },
       strip: [
         { value: '۶', label: 'حوزه' },
         { value: '+۱۰۰', label: 'پروژه' },
@@ -535,7 +549,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       sectionTitle: 'حوزه‌های فعالیت ما',
       sectionSubtitle: 'شش حوزه، یک مسیر یکپارچه',
       items: [
-        { title: 'هلدینگ', description: 'ساختاری مقاوم که استراتژی، حاکمیت و سرمایه رو در تمام پروژه‌ها یکپارچه می‌کنه.' },
+        { title: 'حمل‌ونقل', description: 'جابه‌جایی محموله از راه دریا، زمین و هوا با برنامه‌ی قابل‌اعتماد و پیگیری کامل.' },
         { title: 'ساخت‌وساز', description: 'اجرای پروژه‌های شاخص با دقت، ایمنی و دوام بلندمدت.' },
         { title: 'املاک', description: 'شکل‌دادن به فضاهایی که کسب‌وکار و جامعه توشون شکوفا می‌شن، از تجاری تا مسکونی.' },
         { title: 'سرمایه‌گذاری', description: 'تخصیص منظم سرمایه در پروژه‌های مختلف با بازدهی پایدار و بلندمدت.' },
@@ -689,9 +703,11 @@ export const homeContent: Record<Locale, HomeContent> = {
         types: ['البناء والتصميم والتجهيز', 'العقارات والممتلكات', 'الخدمات اللوجستية والشحن', 'التجارة العامة والتوريد', 'الطاقة والبتروكيماويات', 'تأسيس الأعمال والاستثمار', 'أخرى'],
         message: 'رسالتك',
         send: 'إرسال الرسالة',
-        sent: 'شكراً لك! تم فتح تطبيق البريد ورسالتك جاهزة للإرسال.',
+        sent: "شكراً لك! تم إرسال رسالتك وسنتواصل معك قريباً.",
+        sending: "جارٍ الإرسال…",
+        error: "تعذّر الإرسال. حاول مرة أخرى أو راسلنا على info@eleganzaco.com.",
       },
-      info: { phone: '+968 9200 4000', phoneNote: 'اتصال أو واتساب', email: 'info@eleganza.om', emailNote: 'الاستفسارات العامة', city: 'مسقط، عُمان', cityNote: 'المقر الرئيسي', follow: 'تابع رحلتنا' },
+      info: { phones: [{ name: 'علي', role: 'الرئيس التنفيذي', number: '+968 9123 1451', photo: '/team/ali.jpg' }, { name: 'محمد', role: 'مدير المشاريع', number: '+968 9590 0023', photo: '/team/mohammad.jpg' }], phoneNote: 'اتصال أو واتساب', email: 'info@eleganzaco.com', emailNote: 'الاستفسارات العامة', city: 'مسقط، عُمان', cityNote: 'المقر الرئيسي', follow: 'تابع رحلتنا' },
       strip: [
         { value: '٦', label: 'قطاعات' },
         { value: '+١٠٠', label: 'مشروع' },
@@ -724,7 +740,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       sectionTitle: 'مجالات عملنا',
       sectionSubtitle: 'ست قطاعات، اتجاه موحّد واحد',
       items: [
-        { title: 'القابضة', description: 'هيكل مرن يوحّد الاستراتيجية والحوكمة ورأس المال عبر كل مشروع.' },
+        { title: 'الشحن', description: 'نقل البضائع بحراً وبراً وجواً بمواعيد موثوقة ومتابعة كاملة.' },
         { title: 'الإنشاءات', description: 'تنفيذ مشاريع بارزة بدقة وسلامة ومتانة على المدى الطويل.' },
         { title: 'العقارات', description: 'تشكيل مساحات تزدهر فيها الأعمال والمجتمع، من التجارية إلى السكنية.' },
         { title: 'الاستثمار', description: 'تخصيص منضبط لرأس المال عبر المشاريع بعوائد مستدامة طويلة الأمد.' },

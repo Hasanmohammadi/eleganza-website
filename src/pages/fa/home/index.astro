@@ -1,14 +1,15 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import HomePage from '../../../components/home/HomePage.astro';
-import { translations } from '../../../i18n/translations';
-import { homeContent } from '../../../i18n/home';
-
-const lang = 'fa' as const;
-const t = translations[lang];
-const h = homeContent[lang];
+// آدرس قدیمی پیش‌نمایش؛ حالا صفحه‌ی اصلی /fa/ هست
 ---
-
-<Layout title="الگانزا یونایتد بیزینس — پیش‌نمایش" description={t.subtitle} lang={lang} noindex={true}>
-  <HomePage lang={lang} h={h} />
-</Layout>
+<!doctype html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://eleganzaco.com/fa/" />
+    <meta http-equiv="refresh" content="0; url=/fa/" />
+    <script>window.location.replace('/fa/' + window.location.hash);</script>
+    <title>Eleganza United Business</title>
+  </head>
+  <body style="background:#0D0D0D"></body>
+</html>

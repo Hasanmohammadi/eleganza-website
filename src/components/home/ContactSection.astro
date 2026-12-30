@@ -25,11 +25,14 @@ const ic = {
   link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
 };
 const socials = [
-  { name: 'LinkedIn', href: '#', path: '<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.26-.02-2.88-1.76-2.88-1.76 0-2.03 1.37-2.03 2.79V21H9z"/>' },
-  { name: 'Instagram', href: '#', path: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>' },
-  { name: 'YouTube', href: '#', path: '<path fill="currentColor" stroke="none" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12a31 31 0 0 0 .4 3.8 3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15.2V8.8l5.2 3.2Z"/>' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/eleganza-llc', path: '<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.26-.02-2.88-1.76-2.88-1.76 0-2.03 1.37-2.03 2.79V21H9z"/>' },
+  { name: 'Instagram', href: 'https://www.instagram.com/eleganzaco.llc', path: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@eleganzaco-llc', path: '<path fill="currentColor" stroke="none" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12a31 31 0 0 0 .4 3.8 3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15.2V8.8l5.2 3.2Z"/>' },
 ];
-const telHref = `tel:${c.info.phone.replace(/[^\d+]/g, '')}`;
+const phones = c.info.phones.map((p) => {
+  const digits = p.number.replace(/[^\d]/g, '');
+  return { ...p, tel: `tel:+${digits}`, wa: `https://wa.me/${digits}` };
+});
 const year = new Date().getFullYear();
 ---
 
@@ -67,7 +70,9 @@ const year = new Date().getFullYear();
 
       <!-- فرم + اطلاعات تماس -->
       <div class="ct-panel ct-reveal mt-9 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-0">
-        <form class="ct-form rounded-[8px] border border-white/10 bg-black/35 backdrop-blur-sm p-4 md:p-5" data-email={c.info.email} novalidate>
+        <form class="ct-form rounded-[8px] border border-white/10 bg-black/35 backdrop-blur-sm p-4 md:p-5" data-email={c.info.email} data-sending={c.form.sending} data-sent={c.form.sent} data-error={c.form.error} novalidate>
+          <!-- ضدّ اسپم: ربات‌ها این فیلد مخفی رو پر می‌کنن -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <div class="grid gap-3.5 sm:grid-cols-2">
             <label class="ct-field">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ic.user} aria-hidden="true" />
@@ -99,14 +104,28 @@ const year = new Date().getFullYear();
               <span>{c.form.send}</span>
               <svg class="ct-arrow w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
             </button>
-            <p class="ct-status text-[13px] text-gold-light hidden" role="status">{c.form.sent}</p>
+            <p class="ct-status text-[13px] text-gold-light hidden" role="status" aria-live="polite"></p>
           </div>
         </form>
 
         <ul class="ct-info flex flex-col gap-6 lg:ps-7 lg:ms-7">
           <li class="flex items-start gap-4">
             <svg viewBox="0 0 24 24" class="ct-info-ic" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" set:html={ic.phone} aria-hidden="true" />
-            <div><a href={telHref} class="block text-warmwhite hover:text-gold-light transition-colors" dir="ltr">{c.info.phone}</a><span class="block mt-0.5 text-[13px] text-platinum">{c.info.phoneNote}</span></div>
+            <div class="flex flex-col gap-3.5">
+              {phones.map((p) => (
+                <div class="flex items-center gap-3">
+                  <img src={p.photo} alt={p.name} width="44" height="44" loading="lazy" decoding="async" class="ct-person w-11 h-11 rounded-full object-cover shrink-0" />
+                  <div class="flex flex-col leading-tight min-w-0">
+                    <span class="text-[13px] text-warmwhite">{p.name} <span class="text-gold-light/80 text-[11.5px]">· {p.role}</span></span>
+                    <a href={p.tel} class="mt-1 text-warmwhite hover:text-gold-light transition-colors text-[14.5px]" dir="ltr">{p.number}</a>
+                  </div>
+                  <a href={p.wa} target="_blank" rel="noopener" aria-label={`WhatsApp ${p.name}`} class="ct-wa text-gold-light/80 hover:text-gold-light transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.6 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+                  </a>
+                </div>
+              ))}
+              <span class="block text-[13px] text-platinum">{c.info.phoneNote}</span>
+            </div>
           </li>
           <li class="flex items-start gap-4">
             <svg viewBox="0 0 24 24" class="ct-info-ic" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" set:html={ic.mail} aria-hidden="true" />
@@ -122,7 +141,7 @@ const year = new Date().getFullYear();
               <span class="block text-warmwhite">{c.info.follow}</span>
               <div class="mt-2.5 flex items-center gap-4">
                 {socials.map((s) => (
-                  <a href={s.href} aria-label={s.name} class="text-warmwhite/90 hover:text-gold-light transition-colors">
+                  <a href={s.href} target="_blank" rel="noopener" aria-label={s.name} class="text-warmwhite/90 hover:text-gold-light transition-colors">
                     <svg viewBox="0 0 24 24" class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={s.path} />
                   </a>
                 ))}
@@ -315,6 +334,20 @@ const year = new Date().getFullYear();
     box-shadow: 0 10px 30px -12px rgba(212, 175, 55, 0.6);
     transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
   }
+  .ct-person {
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.08);
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.4s ease, border-color 0.4s ease;
+  }
+  .ct-person:hover {
+    filter: grayscale(0.4) contrast(1.05);
+    border-color: #f3e6b3;
+  }
+  .ct-send:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
   .ct-send:hover {
     transform: translateY(-2px);
     filter: brightness(1.05);
@@ -433,11 +466,48 @@ const year = new Date().getFullYear();
         }
       });
       if (!ok) return;
+      // ارسال مستقیم به ایمیل شرکت از طریق FormSubmit (سایت استاتیک می‌مونه، سرور لازم نیست)
       const fd = new FormData(form);
-      const subject = `${fd.get('type') || 'Inquiry'} — ${fd.get('name')}`;
-      const body = [`Name: ${fd.get('name')}`, `Email: ${fd.get('email')}`, `Phone: ${fd.get('phone') || '-'}`, `Project type: ${fd.get('type') || '-'}`, '', `${fd.get('message')}`].join('\n');
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      form.querySelector('.ct-status')?.classList.remove('hidden');
+      if (fd.get('_honey')) return;
+      const status = form.querySelector('.ct-status') as HTMLElement | null;
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      const show = (text: string, isError = false) => {
+        if (!status) return;
+        status.textContent = text;
+        status.classList.remove('hidden');
+        status.classList.toggle('text-red-300', isError);
+        status.classList.toggle('text-gold-light', !isError);
+      };
+      if (btn) btn.disabled = true;
+      show(form.dataset.sending || '…');
+      const payload = {
+        name: fd.get('name'),
+        email: fd.get('email'),
+        phone: fd.get('phone') || '-',
+        project_type: fd.get('type') || '-',
+        message: fd.get('message'),
+        page_language: document.documentElement.lang,
+        _subject: `Website inquiry — ${fd.get('type') || 'General'} — ${fd.get('name')}`,
+        _replyto: fd.get('email'),
+        _template: 'table',
+        _captcha: 'false',
+      };
+      fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+        .then(({ ok, j }) => {
+          if (!ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
+          form.reset();
+          select?.classList.remove('has-value');
+          show(form.dataset.sent || 'Sent');
+        })
+        .catch(() => show(form.dataset.error || 'Error', true))
+        .finally(() => {
+          if (btn) btn.disabled = false;
+        });
     });
     // از کارت حوزه/پروژه اومدن → «نوع پروژه» خودکار انتخاب می‌شه
     document.querySelectorAll<HTMLElement>('[data-project-type]').forEach((link) =>

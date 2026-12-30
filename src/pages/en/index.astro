@@ -1,12 +1,13 @@
 ---
+// صفحه‌ی اصلی سایت (en) — همون طراحی جدید که قبلاً تو /en/home/ پیش‌نمایش بود
 import Layout from '../../layouts/Layout.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
-import { translations } from '../../i18n/translations';
+import HomePage from '../../components/home/HomePage.astro';
+import { homeContent } from '../../i18n/home';
 
 const lang = 'en' as const;
-const t = translations[lang];
+const h = homeContent[lang];
 ---
 
-<Layout title="Eleganza United Business — Launching Soon" description={t.subtitle} lang={lang}>
-  <ComingSoon lang={lang} t={t} />
+<Layout title="Eleganza United Business — One Partner. Endless Opportunities." description={h.statement.subtitle} lang={lang}>
+  <HomePage lang={lang} h={h} />
 </Layout>

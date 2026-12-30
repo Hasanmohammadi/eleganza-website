@@ -1,14 +1,15 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import HomePage from '../../../components/home/HomePage.astro';
-import { translations } from '../../../i18n/translations';
-import { homeContent } from '../../../i18n/home';
-
-const lang = 'ar' as const;
-const t = translations[lang];
-const h = homeContent[lang];
+// آدرس قدیمی پیش‌نمایش؛ حالا صفحه‌ی اصلی /ar/ هست
 ---
-
-<Layout title="إليغانزا يونايتد بيزنس — معاينة" description={t.subtitle} lang={lang} noindex={true}>
-  <HomePage lang={lang} h={h} />
-</Layout>
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://eleganzaco.com/ar/" />
+    <meta http-equiv="refresh" content="0; url=/ar/" />
+    <script>window.location.replace('/ar/' + window.location.hash);</script>
+    <title>Eleganza United Business</title>
+  </head>
+  <body style="background:#0D0D0D"></body>
+</html>
